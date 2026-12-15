@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "kicad": {
+      "command": "uvx",
+      "args": ["kicad-mcp-server"],
+      "env": {
+        "KICAD_PROJECT_PATH": "./hardware/schematics"
+      }
+    },
+    "wokwi": {
+      "command": "npx",
+      "args": ["-y", "@wokwi/mcp-server"]
+    },
+    "serial-monitor": {
+      "command": "python",
+      "args": ["./scripts/serial_mcp_bridge.py", "--baud", "115200"]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+* Industrial 24V Input Reverse-Polarity + EMC Pi-Filter Transient Simulation (ngspice)
+* Run with: ngspice -b hardware/sim/power_input_filter.cir
+
+V_IN      in_raw   0       DC 24.0 PULSE(0 26.4 10u 50u 50u 10m 20m)
+R_SRC     in_raw   node_tvs 0.15
+* Input Bulk + Ceramic Decoupling before Buck Stage
+C_IN1     node_tvs 0       22u IC=0
+R_ESR1    node_tvs n_esr   0.05
+L_FILT    node_tvs v_buck  10u
+R_DCR     v_buck   v_bus   0.04
+C_BUCK    v_bus    0       47u IC=0
+C_HF      v_bus    0       100n
+* Simulated constant-power buck input load (~0.15A @ 24V)
+R_LOAD    v_bus    0       160
+
+.tran 5u 5m UIC
+.control
+run
+meas tran v_peak MAX v(v_bus)
+meas tran v_steady AVG v(v_bus) FROM=3m TO=5m
+meas tran v_ripple PP v(v_bus) FROM=3m TO=5m
+quit
+.endc
+.end

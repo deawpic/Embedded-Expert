@@ -1,0 +1,104 @@
+# Single Source of Truth: Hardware-Software Interface Contract
+# Run `python scripts/sync_pinout.py` after any change to validate electrical rules
+# and regenerate `firmware/include/board_config.h` + `hardware/schematics/netlist_contract.json`.
+
+project:
+  name: "Industrial_RS485_Controller"
+  revision: "1.0.0"
+  mcu: "ESP32-S3-WROOM-1"
+  framework: "arduino"
+  system_voltage: 3.3
+
+power_rails:
+  - name: "VIN_24V"
+    nominal_v: 24.0
+    max_current_a: 2.0
+    estimated_load_a: 0.65
+    regulator: "Input Reverse-Polarity P-MOSFET + SMBJ24CA TVS"
+
+  - name: "VDD_5V_BUCK"
+    nominal_v: 5.0
+    max_current_a: 3.0
+    estimated_load_a: 0.45
+    regulator: "TPS54302DDCR Synchronous Buck (24V -> 5V)"
+
+  - name: "VCC_3V3"
+    nominal_v: 3.3
+    max_current_a: 1.0
+    estimated_load_a: 0.42
+    regulator: "TLV75733P / Low-Dropout 3.3V Regulator (5V -> 3.3V)"
+
+pins:
+  - net_name: "RS485_TX"
+    mcu_pin: "GPIO17"
+    direction: "OUTPUT"
+    peripheral: "UART1_TX"
+    voltage_domain: "3.3V"
+    initial_state: "HIGH"
+    active_logic: "HIGH"
+    notes: "Connected to 3.3V RS485 transceiver (SN65HVD72) DI pin"
+
+  - net_name: "RS485_RX"
+    mcu_pin: "GPIO18"
+    direction: "INPUT"
+    peripheral: "UART1_RX"
+    voltage_domain: "3.3V"
+    pull: "PULLUP"
+    active_logic: "HIGH"
+    notes: "Connected to SN65HVD72 RO pin via 1k series protection resistor + 10k pull-up"
+
+  - net_name: "RS485_DE_RE"
+    mcu_pin: "GPIO8"
+    direction: "OUTPUT"
+    peripheral: "GPIO"
+    voltage_domain: "3.3V"
+    initial_state: "LOW"
+    active_logic: "HIGH"
+    notes: "HIGH = Transmit, LOW = Receive (10k external pull-down keeps bus in RX during reset)"
+
+  - net_name: "I2C_SDA"
+    mcu_pin: "GPIO4"
+    direction: "BIDIRECTIONAL"
+    peripheral: "I2C0_SDA"
+    voltage_domain: "3.3V"
+    pull: "EXTERNAL_4K7"
+    active_logic: "LOW"
+    notes: "4.7k external pull-up to VCC_3V3; supports 9-clock bus recovery"
+
+  - net_name: "I2C_SCL"
+    mcu_pin: "GPIO5"
+    direction: "OUTPUT_OD"
+    peripheral: "I2C0_SCL"
+    voltage_domain: "3.3V"
+    pull: "EXTERNAL_4K7"
+    active_logic: "LOW"
+    notes: "4.7k external pull-up to VCC_3V3"
+
+  - net_name: "DI_24V_PROX_1"
+    mcu_pin: "GPIO6"
+    direction: "INPUT"
+    peripheral: "GPIO_EXTI"
+    voltage_domain: "24V"
+    isolation: "TLP291 Optocoupler (24V field -> 3.3V collector with 10k pull-up)"
+    pull: "PULLUP"
+    active_logic: "LOW"
+    notes: "Active-LOW when 24V PNP proximity sensor turns optocoupler LED ON"
+
+  - net_name: "RELAY_K1_DRV"
+    mcu_pin: "GPIO7"
+    direction: "OUTPUT"
+    peripheral: "GPIO"
+    voltage_domain: "24V"
+    isolation: "AO3400A Low-Side NMOS (100R gate, 10k gate-GND) + 1N4148W Flyback Diode across 24V coil"
+    initial_state: "LOW"
+    active_logic: "HIGH"
+    notes: "Drives 24V industrial relay K1; flyback diode mandatory"
+
+  - net_name: "STATUS_LED"
+    mcu_pin: "GPIO48"
+    direction: "OUTPUT"
+    peripheral: "GPIO"
+    voltage_domain: "3.3V"
+    initial_state: "LOW"
+    active_logic: "HIGH"
+    notes: "Green SMD LED via 1k current-limiting resistor (~1.3mA)"

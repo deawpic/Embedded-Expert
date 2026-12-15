@@ -1,0 +1,62 @@
+[
+  {
+    "case_id": "EE-BENCH-01",
+    "domain": "hardware_co_design",
+    "topic": "ESP32-S3 Industrial RS485 Modbus RTU Controller (24V Supply)",
+    "required_keywords": ["IPC-2221", "100nF", "TVS", "120", "RS485"]
+  },
+  {
+    "case_id": "EE-BENCH-02",
+    "domain": "power_thermal",
+    "topic": "24V to 3.3V Buck + LDO Power Tree with 40% Current Margin",
+    "required_keywords": ["40%", "100nF", "LDO"]
+  },
+  {
+    "case_id": "EE-BENCH-03",
+    "domain": "voltage_isolation",
+    "topic": "24V PNP Industrial Proximity Sensor to 3.3V MCU Input Interface",
+    "required_keywords": ["Optocoupler", "3.3V", "24V"]
+  },
+  {
+    "case_id": "EE-BENCH-04",
+    "domain": "inductive_protection",
+    "topic": "Low-Side MOSFET 24V Relay Coil Driver & Flyback Protection",
+    "required_keywords": ["Flyback", "MOSFET", "24V"]
+  },
+  {
+    "case_id": "EE-BENCH-05",
+    "domain": "stm32_dma_rtos",
+    "topic": "STM32H7 Cortex-M7 ADC + UART DMA with 32-Byte Cache Alignment",
+    "required_keywords": ["DMA", "FreeRTOS", "WDT"]
+  },
+  {
+    "case_id": "EE-BENCH-06",
+    "domain": "esp32_strapping",
+    "topic": "ESP32-S3 GPIO Allocation Avoiding Strapping & Octal PSRAM Pins",
+    "required_keywords": ["ERRATA-ESP32S3-STRAPPING-0-3-45-46", "3.3V"]
+  },
+  {
+    "case_id": "EE-BENCH-07",
+    "domain": "i2c_fault_recovery",
+    "topic": "I2C Pull-Up Sizing for 200pF Bus & 9-Clock Hang Recovery",
+    "required_keywords": ["3.3V", "WDT"]
+  },
+  {
+    "case_id": "EE-BENCH-08",
+    "domain": "pcb_emc_layout",
+    "topic": "4-Layer Mixed-Signal PCB Stackup & Return Path Integrity",
+    "required_keywords": ["IPC-2221", "100nF"]
+  },
+  {
+    "case_id": "EE-BENCH-09",
+    "domain": "industrial_state_machine",
+    "topic": "Deterministic Non-Blocking Conveyor State Machine & Hardwired E-Stop",
+    "required_keywords": ["FreeRTOS", "WDT"]
+  },
+  {
+    "case_id": "EE-BENCH-10",
+    "domain": "hil_crash_triage",
+    "topic": "ESP32 Guru Meditation & Brownout Root-Cause Hardware/Firmware Triage",
+    "required_keywords": ["100nF", "WDT"]
+  }
+]

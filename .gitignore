@@ -1,0 +1,18 @@
+# Python & Harness Cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+cache/*.db
+cache/*.db-shm
+cache/*.db-wal
+.env
+
+# PlatformIO Build Artifacts
+firmware/.pio/
+firmware/.vscode/
+
+# KiCad Temporary Backups
+hardware/schematics/*-backups/
+hardware/schematics/*.lck
+hardware/schematics/fp-info-cache
