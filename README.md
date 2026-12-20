@@ -12,12 +12,20 @@
 
 ```mermaid
 flowchart TD
-    Node_Req["<b>1. โจทย์จากผู้ใช้</b><br/>(ระบุ MCU, ไฟเลี้ยง, เซ็นเซอร์, โหลด)"] --> Node_Safe["<b>2. Red-Flag Safety Interceptor</b><br/>(เตือนทันทีหากพบ 220VAC ไร้ฉนวน / 5V ชน 3.3V / E-Stop ซอฟต์แวร์)"]
-    Node_Safe --> Node_Yaml["<b>3. hardware/pinout.yaml</b><br/>(Single Source of Truth)"]
-    Node_Yaml --> Node_Sync["<b>4. scripts/sync_pinout.py</b><br/>(ตรวจ Strapping, SWD, ADC2, 40% Power Margin)"]
-    Node_Sync --> Node_HW["<b>5A. ฝั่ง Hardware / EDA</b><br/>- scripts/ee_calc.py (คำนวณ R/C/Trace/Thermal)<br/>- KiCad ERC/DRC + ngspice Simulation"]
-    Node_Sync --> Node_FW["<b>5B. ฝั่ง Firmware / RTOS</b><br/>- firmware/include/board_config.h (สร้างอัตโนมัติ)<br/>- BSP / Drivers / DMA / Watchdog"]
-    Node_HW --> Node_HIL["<b>6. Co-Verification & HIL</b><br/>(pio check, Wokwi/Renode, serial_hil_runner.py)"]
+    Node_Req["1. โจทย์จากผู้ใช้<br>(ระบุ MCU, ไฟเลี้ยง, เซ็นเซอร์, โหลด)"]
+    Node_Safe["2. Red-Flag Safety Interceptor<br>(เตือนทันทีหากพบ 220VAC ไร้ฉนวน / 5V ชน 3.3V / E-Stop ซอฟต์แวร์)"]
+    Node_Yaml["3. hardware/pinout.yaml<br>(Single Source of Truth)"]
+    Node_Sync["4. scripts/sync_pinout.py<br>(ตรวจ Strapping, SWD, ADC2, 40% Power Margin)"]
+    Node_HW["5A. ฝั่ง Hardware / EDA<br>• scripts/ee_calc.py (คำนวณ R/C/Trace/Thermal)<br>• KiCad ERC/DRC + ngspice Simulation"]
+    Node_FW["5B. ฝั่ง Firmware / RTOS<br>• firmware/include/board_config.h (สร้างอัตโนมัติ)<br>• BSP / Drivers / DMA / Watchdog"]
+    Node_HIL["6. Co-Verification and HIL<br>(pio check, Wokwi/Renode, serial_hil_runner.py)"]
+
+    Node_Req --> Node_Safe
+    Node_Safe --> Node_Yaml
+    Node_Yaml --> Node_Sync
+    Node_Sync --> Node_HW
+    Node_Sync --> Node_FW
+    Node_HW --> Node_HIL
     Node_FW --> Node_HIL
 ```
 
