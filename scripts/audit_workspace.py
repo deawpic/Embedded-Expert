@@ -40,21 +40,27 @@ flowchart TD
 
 ---
 
-## 2. สรุปการคัดเลือกและยกระดับ Skills จาก `C:\\ai_skills`
+## 2. สรุปการคัดเลือกและยกระดับ Skills จาก `C:\\ai_skills` และ `C:\\Ai_code\\TeamAgents`
 
-จากการสแกนคลังทักษะทั้งหมดใน `C:\\ai_skills` ระบบได้คัดเลือกทักษะที่ตรงสายงานวิศวกรรมระบบสมองกลฝังตัวและระบบควบคุม มาปรับปรุงผสานเข้ากับกฎความปลอดภัยทางไฟฟ้าและ Co-Design Contract รวมเป็น **9 ทักษะหลัก** ใน `.agents/skills/`:
+จากการสแกนคลังทักษะใน `C:\\ai_skills` และ `C:\\Ai_code\\TeamAgents` ระบบได้คัดเลือกทักษะที่เหมาะสมกับวิศวกรรมระบบสมองกลฝังตัวและระบบควบคุม มาปรับปรุงผสานเข้ากับกฎความปลอดภัยทางไฟฟ้าและ Co-Design Contract รวมเป็น **13 ทักษะหลัก** ใน `.agents/skills/` (9 ทักษะโดเมน Embedded/Hardware + 4 ทักษะข้ามสายงานจาก `TeamAgents`):
 
-| ชื่อ Skill ใน Harness | ต้นทางจาก `C:\\ai_skills` / มาตรฐานโดเมน | รายละเอียดการปรับปรุงให้เหมาะกับ Embedded & Circuit Design |
+| ชื่อ Skill ใน Harness | ต้นทางจาก `C:\\ai_skills` / `TeamAgents` / มาตรฐานโดเมน | รายละเอียดการปรับปรุงให้เหมาะกับ Embedded & Circuit Design |
 | :--- | :--- | :--- |
-| `stm32-arm-cortex` | `arm-cortex-expert` | ยกระดับการเขียนไดรเวอร์ STM32 HAL/LL, กฎ `32-byte` DMA Cache Coherency บน Cortex-M7 (`DTCM` vs `D2 SRAM`), MMIO Barriers, W1C Registers, การสงวนขา `PA13/PA14` (SWD) และการอ่าน `CFSR`/`BFAR` เมื่อเกิด HardFault |
-| `embedded-c-cpp-pro` | `c-pro` + `cpp-pro` | ตัดรูปแบบใช้ Heap บน Desktop (`std::shared_ptr`, Exceptions, `String`) เปลี่ยนเป็นกฎ Zero Runtime Heap Fragmentation, `StaticRingBuffer`, `constexpr` ลง Flash, `-fno-exceptions -fno-rtti` และ `pio check` |
-| `industrial-state-machine` | `plc-program-design` | นำระบบ 5-Stage Gated Industrial Design (Action Matrix, IO Spare $\ge 20\%$, Single-Writer Output, State Machine พร้อมรหัส Fault Timeout) มาใช้กับบอร์ดควบคุมอุตสาหกรรม ESP32/STM32 พร้อมกฎเหล็ก Hardwired E-Stop |
-| `serial-protocol-hil` | `protocol-reverse-engineering` + `protocol-reverse` + `hardware-security` + `debugger` | รวมเทคนิคถอดรหัสเฟรมไบนารีเข้ากับเลเยอร์ไฟฟ้าของบัส `RS485/Modbus RTU`, `CAN`, `I2C` (9-Clock Bus Recovery), `SPI DMA`, กฎห้ามจ่ายไฟย้อนจาก `USB-TTL VCC` และการดักจับ Crash Log แบบจำกัดบรรทัด |
-| `firmware-audit-tokenlean` | `firmware-analyst` + `tokenleak` | ผสานการตรวจขนาดหน่วยความจำ (`RAM/Flash < 80%`), การสแกนหา Hardcoded Wi-Fi/MQTT Keys และ Secure Boot เข้ากับวินัยประหยัด Token (จำกัดขนาด Log และ Zero-Test Default) |
+| `stm32-arm-cortex` | `C:\\ai_skills` (`arm-cortex-expert`) | ยกระดับการเขียนไดรเวอร์ STM32 HAL/LL, กฎ `32-byte` DMA Cache Coherency บน Cortex-M7 (`DTCM` vs `D2 SRAM`), MMIO Barriers, W1C Registers, การสงวนขา `PA13/PA14` (SWD) และการอ่าน `CFSR`/`BFAR` เมื่อเกิด HardFault |
+| `embedded-c-cpp-pro` | `C:\\ai_skills` (`c-pro` + `cpp-pro`) | ตัดรูปแบบใช้ Heap บน Desktop (`std::shared_ptr`, Exceptions, `String`) เปลี่ยนเป็นกฎ Zero Runtime Heap Fragmentation, `StaticRingBuffer`, `constexpr` ลง Flash, `-fno-exceptions -fno-rtti` และ `pio check` |
+| `industrial-state-machine` | `C:\\ai_skills` (`plc-program-design`) | นำระบบ 5-Stage Gated Industrial Design (Action Matrix, IO Spare $\ge 20\%$, Single-Writer Output, State Machine พร้อมรหัส Fault Timeout) มาใช้กับบอร์ดควบคุมอุตสาหกรรม ESP32/STM32 พร้อมกฎเหล็ก Hardwired E-Stop |
+| `serial-protocol-hil` | `C:\\ai_skills` (`protocol-reverse-engineering` + `protocol-reverse` + `hardware-security` + `debugger`) | รวมเทคนิคถอดรหัสเฟรมไบนารีเข้ากับเลเยอร์ไฟฟ้าของบัส `RS485/Modbus RTU`, `CAN`, `I2C` (9-Clock Bus Recovery), `SPI DMA`, กฎห้ามจ่ายไฟย้อนจาก `USB-TTL VCC` และการดักจับ Crash Log แบบจำกัดบรรทัด |
+| `firmware-audit-tokenlean` | `C:\\ai_skills` (`firmware-analyst` + `tokenleak`) | ผสานการตรวจขนาดหน่วยความจำ (`RAM/Flash < 80%`), การสแกนหา Hardcoded Wi-Fi/MQTT Keys และ Secure Boot เข้ากับวินัยประหยัด Token (จำกัดขนาด Log และ Zero-Test Default) |
 | `circuit-design-calc` | ออกแบบใหม่ตามสเปก EE (`kicad-happy` / `skidl`) | บังคับคำนวณพารามิเตอร์ไฟฟ้าจริงผ่าน `scripts/ee_calc.py` ทั้ง Worst-Case Divider, ความร้อน LDO $P_d = (V_{in} - V_{out}) I_{load}$, ความกว้างลายทองแดง `IPC-2221`, ค่า R Pull-up `UM10204` และ `ngspice` |
 | `kicad-pcb-dfm` | ออกแบบใหม่ตามสเปก EDA (`kicad-happy` / `pcba-design-skills`) | คุมมาตรฐาน `kicad-cli` ERC/DRC, Ground Return Path, พื้นที่ห้ามวางทองแดงรอบเสาอากาศ ESP32 (`15mm` Keep-out) และระยะ Creepage `>= 6mm` สำหรับไฟสลับ |
 | `co-design-pinout-sync` | ออกแบบใหม่ตามสเปก Co-Design (`embedded-agent-skills`) | บังคับใช้ `hardware/pinout.yaml` ร่วมกับ `scripts/sync_pinout.py` เพื่อสร้าง `board_config.h` และตารางไล่สายลง Breadboard แบบอัตโนมัติ |
 | `esp32-idf-arduino` | ออกแบบใหม่ตามสเปก Espressif | ครอบคลุม `ESP32`, `ESP32-S3`, `ESP32-C3` ทั้งข้อห้ามขา Strapping/Flash/PSRAM, ข้อจำกัด `ADC2` ชน Wi-Fi, การปักหมุด FreeRTOS แยกคอร์ (`Core 1`), `IRAM_ATTR` และการแก้ปัญหา Brownout |
+| `anti-hallucination-guardian` | `TeamAgents` (`anti-hallucination-guardian`) | เพิ่ม 5-Step Verification Gate, แยกข้ออ้าง Verified vs Inferred, กฎ Tick-Only Acceptance Criteria, Untrusted Data Boundary สำหรับ Datasheet/SDK/Serial Log และ Recovery ไม่เกิน 2 รอบ |
+| `code-review` | `TeamAgents` (`code-review`) | ตรวจ Agreement ข้ามขอบเขต (`pinout.yaml` / `board_config.h` / ISR / DMA / บัส / Power Margin), 5-Element Refutation Gate, Checklist 5 แกนสำหรับ Embedded และกฎการรับ Feedback แบบไร้ Fluff |
+| `systematic-debugging` | `TeamAgents` (`systematic-debugging`) | บังคับสืบค้นต้นตอ 4 ขั้นตอนไล่จากล่างขึ้นบน (Power/Clock -> Bus/Isolation -> BSP/HAL -> ISR/DMA/RTOS -> App FSM), สมมติฐานเดียวต่อครั้ง และ Circuit Breaker ไม่เกิน 2 รอบ |
+| `qa-verification-gate` | `TeamAgents` (`qa-automation`) | ปรับให้เข้ากับงาน Co-Design: รายงาน Passed/Failed/Did Not Run ตามจริง, ตรวจความเข้ากันได้ของสัญญา Pinout/Protocol, Adversarial Static Audit และรักษา Zero-Test Default |
+
+> **หมายเหตุการคัดกรองจาก `TeamAgents`:** นำแนวคิดบางส่วนจาก `product-management` (ถามคำถามกระชับ 1–5 ข้อพร้อม Recommended Default และแยก Evidence vs Assumptions / In-Scope vs Out-of-Scope) และ `software-architecture` (Simplicity-First และ MADR ADR) มารวมไว้ใน `.agents/workflows/01-concept-to-spec.md` โดยตัด `backend-development` และ `frontend-development` ออกเพราะอยู่นอกโดเมนวงจรและเฟิร์มแวร์
 
 ---
 

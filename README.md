@@ -76,7 +76,7 @@ flowchart TD
 | `AGENTS.md`, `GEMINI.md`, `CLAUDE.md` | กฎเหล็กวิศวกรรมไฟฟ้า/เฟิร์มแวร์, 8 Golden Production Standards, ระบบตอบตามระดับผู้ใช้ 3 Tier และนโยบาย Zero-Test |
 | `MANUAL.md` | คู่มือการใช้งานฉบับสมบูรณ์ (Step-by-Step) สำหรับวิศวกรและผู้เริ่มต้น |
 | `.mcp.json` | ค่าคอนฟิกเชื่อมต่อ MCP Servers (`kicad`, `wokwi`, และ `serial-monitor` ของโปรเจกต์) |
-| `.agents/skills/` | คลังทักษะเฉพาะทาง **9 Skills** ที่คัดเลือกและอัปเกรดจาก `C:\ai_skills` |
+| `.agents/skills/` | คลังทักษะเฉพาะทาง **13 Skills** (9 ทักษะโดเมน Embedded/Hardware + 4 ทักษะข้ามสายงานจาก `C:\Ai_code\TeamAgents`) |
 | `.agents/workflows/` | ขั้นตอนการทำงานแบบมี Gate ตรวจสอบ 3 ระยะ (`01-concept-to-spec`, `02-schematic-audit`, `03-firmware-hil`) |
 | `harness/` | แกนกลาง Middleware (`cache.py`, `verifier.py`, `red_flag_interceptor.py`, `mermaid_guardian.py`, `document.py`, `test_guardian.py`, `evaluator.py`, `mock_llm.py`) |
 | `evals/` | ชุดทดสอบประเมิน Harness แบบ Offline (`eval_benchmarks.py` และ `run_performance_bench.py`) |
@@ -92,7 +92,7 @@ flowchart TD
 
 ---
 
-## 5. ทักษะเฉพาะทางที่ติดตั้งและอัปเกรด (9 Curated Skills)
+## 5. ทักษะเฉพาะทางที่ติดตั้งและอัปเกรด (13 Curated Skills)
 
 | ชื่อ Skill | ที่มา / การปรับปรุง | ความสามารถหลัก |
 | :--- | :--- | :--- |
@@ -105,6 +105,10 @@ flowchart TD
 | `industrial-state-machine` | อัปเกรดจาก `plc-program-design` | ระบบ State Machine อุตสาหกรรม 5 ด่าน, Single-Writer Output, Hardwired E-Stop |
 | `serial-protocol-hil` | รวม `protocol-reverse` + `hardware-security` + `debugger` | ดีบักบัส RS485/Modbus/CAN/I2C/SPI, กฎห้ามไฟย้อน USB-TTL, วิเคราะห์ Log ผ่าน PySerial |
 | `firmware-audit-tokenlean` | รวม `firmware-analyst` + `tokenleak` | คุมงบ `RAM/Flash < 80%`, สแกน Secret รั่ว, ประหยัด Token และคุม Zero-Test Default |
+| `anti-hallucination-guardian` | ปรับปรุงจาก `C:\Ai_code\TeamAgents` | 5-Step Verification Gate, แยก Verified vs Inferred, Tick-Only AC, Untrusted Data Boundary และ Max-2 Recovery |
+| `code-review` | ปรับปรุงจาก `C:\Ai_code\TeamAgents` | ตรวจ Agreement ข้ามขอบเขต HW/FW, 5-Element Refutation Gate, Checklist 5 แกนสำหรับ Embedded และกฎรับ Feedback |
+| `systematic-debugging` | ปรับปรุงจาก `C:\Ai_code\TeamAgents` | ดีบักหาต้นตอ 4 ขั้นตอนไล่จากล่างขึ้นบน (Power/Bus/BSP/ISR/App), สมมติฐานเดียว และ Circuit Breaker ไม่เกิน 2 ครั้ง |
+| `qa-verification-gate` | ปรับปรุงจาก `C:\Ai_code\TeamAgents` (`qa-automation`) | รายงานผล Passed/Failed/Did Not Run ตามจริง, ตรวจความเข้ากันได้ของสัญญา Pinout/Protocol และ Adversarial Static Audit |
 
 ---
 

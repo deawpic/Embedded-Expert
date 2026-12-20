@@ -45,6 +45,9 @@ flowchart LR
 | **ขอตารางต่อสายลง Breadboard** | *"ช่วยสร้างตารางต่อสาย Pin-by-Pin สำหรับต้นแบบบน Breadboard จาก `hardware/pinout.yaml` พร้อมระบุค่า R/C ที่ต้องเสียบเพิ่ม"* |
 | **แก้ปัญหาเฟิร์มแวร์ / Crash** | *"บอร์ด ESP32 รีเซ็ตขึ้น `Brownout detector was triggered` ตอนต่อ Wi-Fi ช่วยวิเคราะห์สาเหตุทั้งฝั่งวงจรและโค้ด พร้อมแนวทางแก้ไข"* |
 | **ออกแบบ State Machine อุตสาหกรรม** | *"ใช้ทักษะ `industrial-state-machine` ออกแบบ Action Matrix และ Non-blocking FSM สำหรับเครื่องคัดแยกชิ้นงาน 24V พร้อมจุดต่อ E-Stop แบบ Hardwired"* |
+| **รีวิวโค้ดข้ามฝั่ง HW/FW** | *"ใช้ทักษะ `code-review` ตรวจความสอดคล้องระหว่าง `hardware/pinout.yaml`, `board_config.h`, ISR/DMA และบัส RS485 ด้วย 5-Element Refutation Gate"* |
+| **ไล่หาต้นตออาการเสีย** | *"ใช้ทักษะ `systematic-debugging` สืบค้นต้นตอ `HardFault` / `Brownout` ทีละชั้นตั้งแต่ภาคจ่ายไฟไปจนถึง Application FSM โดยเปลี่ยนทีละตัวแปร"* |
+| **ตรวจรับงานแบบ QA Gate** | *"ใช้ทักษะ `qa-verification-gate` ตรวจสอบ static checks, ความเข้ากันได้ของสัญญา pinout/protocol และสรุปรายการ Passed / Failed / Did Not Run"* |
 
 ### ระบบปรับระดับคำตอบอัตโนมัติ (Adaptive 3-Tier Persona)
 - **Tier 1 (วิศวกรอาวุโส):** ใช้ศัพท์เทคนิคระดับ Register, DMA Cache Coherency, Worst-Case Tolerance และสมการความร้อน
@@ -173,6 +176,7 @@ python scripts/serial_hil_runner.py --analyze-log path\to\serial_log.txt
 - **`EmbeddedGroundingOracle` (`harness/verifier.py`)**: ป้องกัน Agent มั่วรหัสอะไหล่ `LCSC` หรือมาตรฐาน `IPC` และห้ามการันตีผลผ่าน `EMI/EMC 100%` โดยยังไม่ทดสอบจริง
 - **`DualLayerCache` (`harness/cache.py`)**: แคช 2 ชั้น (L1 RAM + L2 SQLite WAL บีบอัด `zlib`) ช่วยลด Token และเวลารอผลซ้ำซ้อน
 - **`TestControlGuardian` (`harness/test_guardian.py`)**: บังคับใช้ **Zero-Test Default** (ไม่เขียน/รันเทสเองหากไม่ได้รับคำสั่ง) และจำกัด Auto-Fix ไม่เกิน 2 รอบ
+- **Cross-Cutting Skills จาก `C:\Ai_code\TeamAgents`**: เสริม 4 ทักษะควบคุมคุณภาพและหลักฐานเชิงประจักษ์ ได้แก่ `anti-hallucination-guardian`, `code-review`, `systematic-debugging` และ `qa-verification-gate` (พร้อมคัดกรองแนวคิด Clarify Ambiguity / Simplicity-First / MADR ADR เข้าสู่ `.agents/workflows/01-concept-to-spec.md`)
 
 ### 7.2 การบันทึกบทเรียนระยะยาว (`memory/`)
 เมื่อแก้บั๊กฮาร์ดแวร์หรือทดสอบวงจรย่อยผ่านแล้ว ควรอัปเดตลงใน 3 ไฟล์นี้เพื่อให้ Agent จำได้ในโปรเจกต์ถัดไป:
