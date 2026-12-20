@@ -1,18 +1,81 @@
-# Python & Harness Cache
+# Python & Harness Cache / Tooling
 __pycache__/
 *.py[cod]
+*$py.class
+*.egg-info/
 .venv/
 venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 cache/*.db
 cache/*.db-shm
 cache/*.db-wal
-.env
+cache/*.sqlite*
 
-# PlatformIO Build Artifacts
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets.h
+secrets.yaml
+
+# PlatformIO / ESP-IDF / STM32 Build Artifacts
+.pio/
 firmware/.pio/
 firmware/.vscode/
+firmware/build/
+firmware/managed_components/
+sdkconfig.old
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+*.d
 
-# KiCad Temporary Backups
-hardware/schematics/*-backups/
-hardware/schematics/*.lck
-hardware/schematics/fp-info-cache
+# KiCad 8/9 Temporary & Backup Files
+*-backups/
+*.lck
+*.kicad_prl
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.sch-bak
+*.kicad_dru-bak
+fp-info-cache
+sym-lib-table.bak
+fp-lib-table.bak
+*-erc.rpt
+*-drc.rpt
+hardware/schematics/*.net
+hardware/schematics/gerbers/
+hardware/schematics/production/
+
+# ngspice & Simulation Outputs
+*.raw
+*.cir.bak
+hardware/sim/*.log
+hardware/sim/*.csv
+hardware/sim/*.txt
+
+# Logs & Temporary Files
+logs/
+*.log
+*.tmp
+*.bak
+
+# IDE & OS Junk
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
