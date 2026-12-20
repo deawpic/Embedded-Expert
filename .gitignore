@@ -64,7 +64,8 @@ hardware/sim/*.log
 hardware/sim/*.csv
 hardware/sim/*.txt
 
-# Logs & Temporary Files
+# Logs, Reports & Temporary Files
+output/*
 logs/
 *.log
 *.tmp
